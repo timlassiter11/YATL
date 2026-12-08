@@ -1,5 +1,12 @@
 # @timlassiter11/yatl-ui
 
+## 10.0.2
+
+### Patch Changes
+
+- 437dda5: `yatl-dialog` (and `yatl-confirmation-dialog`) no longer run off the screen when their content is taller than the window. The dialog now stays within the window's height and its body scrolls, with the header and footer actions kept in view. Before, the dialog grew past the top and bottom of the window with nothing to scroll, so its footer buttons could not be reached.
+- d3dda74: `yatl-number-input` shows its `placeholder`: the property was declared but never passed to the input.
+
 ## 10.0.1
 
 ### Patch Changes

@@ -11,6 +11,12 @@ async function renderNumberInput(attrs = '') {
 }
 
 describe('YatlNumberInput', () => {
+  test('shows its placeholder in the input', async () => {
+    const el = await renderNumberInput('placeholder="e.g. 10"');
+    const input = el.shadowRoot!.querySelector('input')!;
+    expect(input.placeholder).toBe('e.g. 10');
+  });
+
   test('typing updates value as a number and emits input', async () => {
     const el = await renderNumberInput();
     const input = el.shadowRoot!.querySelector('input')!;

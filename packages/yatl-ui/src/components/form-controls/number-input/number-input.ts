@@ -128,6 +128,7 @@ export class YatlNumberInput extends YatlFormControl<number> {
         min=${ifDefined(this.min)}
         max=${ifDefined(this.max)}
         step=${ifDefined(this.step)}
+        placeholder=${this.placeholder}
         .value=${live(value)}
         autocomplete="off"
         ?readonly=${this.readonly}

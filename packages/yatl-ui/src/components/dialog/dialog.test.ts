@@ -154,3 +154,29 @@ describe('YatlDialog - open/close race', () => {
     expect(nativeDialog(el).matches(':popover-open')).toBe(false);
   });
 });
+
+describe('YatlDialog - content taller than the window', () => {
+  test('the body scrolls and the footer actions stay on screen', async () => {
+    document.body.innerHTML = `<yatl-dialog label="Tall">
+      <div style="min-height: ${window.innerHeight * 2}px">tall content</div>
+      <button slot="footer-actions">Start</button>
+    </yatl-dialog>`;
+    const el = document.querySelector<YatlDialog>('yatl-dialog')!;
+    await el.updateComplete;
+    await el.show();
+    // Let the show animation settle.
+    await new Promise(r => setTimeout(r, 400));
+
+    const dialog = nativeDialog(el).getBoundingClientRect();
+    expect(dialog.top).toBeGreaterThanOrEqual(0);
+    expect(dialog.bottom).toBeLessThanOrEqual(window.innerHeight);
+
+    const action = el.querySelector('button')!.getBoundingClientRect();
+    expect(action.height).toBeGreaterThan(0);
+    expect(action.bottom).toBeLessThanOrEqual(window.innerHeight);
+
+    const card = el.shadowRoot!.querySelector('yatl-card')!;
+    const body = card.shadowRoot!.querySelector<HTMLElement>('[part="body"]')!;
+    expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+  });
+});

@@ -41,6 +41,10 @@ export default css`
     background: none;
     flex-direction: column;
 
+    /* Content taller than the window scrolls in the card's body, with the
+       header and footer kept in view. */
+    box-sizing: border-box;
+    max-height: 100dvh;
     padding: var(--dialog-margin);
 
     &.show {
@@ -109,6 +113,8 @@ export default css`
     --card-header-padding: var(--dialog-header-padding);
 
     flex: 1;
+    /* A flex item does not shrink below its content without this. */
+    min-height: 0;
     z-index: 2;
     overflow: hidden;
     padding: var(--dialog-padding);
